@@ -1,0 +1,213 @@
+{% extends "layout.html" %}
+
+{% block title %}Tweetz — Feed{% endblock %}
+
+{% block content %}
+<style>
+  .feed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .feed-header h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0;
+    color: #fff;
+  }
+
+  .feed-header span {
+    color: var(--brand-accent);
+  }
+
+  .btn-accent {
+    background-color: var(--brand-accent);
+    border-color: var(--brand-accent);
+    color: #000;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    border-radius: 50px;
+    padding: 0.55rem 1.4rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .btn-accent:hover {
+    background-color: var(--brand-accent-dim);
+    border-color: var(--brand-accent-dim);
+    color: #000;
+  }
+
+  /* ── Tweet card ── */
+  .tweet-card {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tweet-card:hover {
+    border-color: #3a3a3a;
+    transform: translateY(-2px);
+  }
+
+  .tweet-card-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .tweet-card-img-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, var(--surface-3), #1a1400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-size: 2rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .tweet-card-body {
+    padding: 1.1rem 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tweet-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .tweet-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-accent), #c47f00);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #000;
+    flex-shrink: 0;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .tweet-username {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #ccc;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .tweet-text {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    line-height: 1.55;
+    flex: 1;
+    margin-bottom: 1.1rem;
+    word-break: break-word;
+  }
+
+  .tweet-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+
+  .tweet-actions .btn {
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.35rem 1rem;
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    border: 1px dashed var(--border-subtle);
+    border-radius: 16px;
+    color: var(--text-muted);
+  }
+
+  .empty-state i {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.75rem;
+    color: #333;
+  }
+
+  .empty-state p { margin-bottom: 1.25rem; }
+</style>
+
+<div class="feed-header">
+  <h1>Latest <span>Tweets</span></h1>
+  <a href="{% url 'tweet_create' %}" class="btn-accent">
+    <i class="bi bi-pencil-square"></i> New Tweet
+  </a>
+</div>
+
+{% if tweets %}
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+    {% for tweet in tweets %}
+    <div class="col">
+      <div class="tweet-card h-100">
+        {% if tweet.photo %}
+          <img src="{{ tweet.photo.url }}" class="tweet-card-img" alt="Tweet image by {{ tweet.user.username }}">
+        {% else %}
+          <div class="tweet-card-img-placeholder">
+            <i class="bi bi-image"></i>
+          </div>
+        {% endif %}
+
+        <div class="tweet-card-body">
+          <div class="tweet-meta">
+            <div class="tweet-avatar">{{ tweet.user.username|slice:":1"|upper }}</div>
+            <span class="tweet-username">@{{ tweet.user.username }}</span>
+          </div>
+
+          <p class="tweet-text">{{ tweet.text }}</p>
+
+          <div class="tweet-actions">
+            {% if tweet.user == user  %}
+            <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-outline-warning btn-sm">
+              <i class="bi bi-pencil me-1"></i>Edit
+            </a>
+            <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-outline-danger btn-sm">
+              <i class="bi bi-trash3 me-1"></i>Delete
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+{% else %}
+  <div class="empty-state">
+    <i class="bi bi-chat-square-dots"></i>
+    <p>No tweets yet. Be the first to post something!</p>
+    <a href="{% url 'tweet_create' %}" class="btn-accent">
+      <i class="bi bi-pencil-square"></i> Write a Tweet
+    </a>
+  </div>
+{% endif %}
+{% endblock %}

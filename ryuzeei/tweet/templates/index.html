@@ -1,0 +1,133 @@
+{% extends "layout.html" %}
+
+{% block title %}Tweetz — Home{% endblock %}
+
+{% block content %}
+<style>
+  .hero-section {
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--surface-2) 60%, #1a1400 100%);
+    padding: 3.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(240,165,0,0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(240,165,0,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-title span {
+    color: var(--brand-accent);
+  }
+
+  .hero-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+  }
+
+  .hero-actions .btn {
+    padding: 0.6rem 1.6rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .btn-accent {
+    background-color: var(--brand-accent);
+    border-color: var(--brand-accent);
+    color: #000;
+  }
+
+  .btn-accent:hover {
+    background-color: var(--brand-accent-dim);
+    border-color: var(--brand-accent-dim);
+    color: #000;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--brand-accent);
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>
+
+<div class="hero-section">
+  <p class="text-uppercase fw-semibold mb-2" style="color: var(--brand-accent); letter-spacing: 0.12em; font-size: 0.78rem;">
+    <i class="bi bi-stars me-1"></i> Ryuzeei's Django Project
+  </p>
+  <h1 class="hero-title">Your thoughts,<br><span>shared instantly.</span></h1>
+  <p class="hero-subtitle">
+    Welcome to Tweetz — a clean, fast microblogging platform built with Django and Bootstrap.
+  </p>
+  <div class="hero-actions d-flex justify-content-center gap-3 flex-wrap">
+    <a href="{% url 'tweet_list' %}" class="btn btn-accent">
+      <i class="bi bi-grid-fill me-2"></i>Browse Tweets
+    </a>
+    <a href="{% url 'tweet_create' %}" class="btn btn-outline-secondary">
+      <i class="bi bi-pencil-square me-2"></i>Write Something
+    </a>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-item">
+      <div class="stat-value">100%</div>
+      <div class="stat-label">Django Powered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">Fast</div>
+      <div class="stat-label">No JS bloat</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">Dark</div>
+      <div class="stat-label">Always</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

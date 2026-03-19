@@ -1,0 +1,146 @@
+{% extends "layout.html" %}
+
+{% block title %}Tweetz — Login{% endblock %}
+
+{% block content %}
+<style>
+  .auth-card {
+    max-width: 440px;
+    margin: 3rem auto 0;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .auth-card-header {
+    padding: 2rem 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .auth-logo {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--brand-accent), var(--brand-accent-dim));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; color: #000;
+    margin: 0 auto 1rem;
+  }
+
+  .auth-card-header h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.25rem;
+  }
+
+  .auth-card-header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .auth-card-body { padding: 1.75rem 2rem; }
+
+  /* Style Django's form.as_p output */
+  .auth-card-body p {
+    margin-bottom: 1.25rem;
+  }
+
+  .auth-card-body p label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .auth-card-body p input {
+    width: 100%;
+    background-color: var(--surface-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    color: #fff;
+    padding: 0.65rem 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+  }
+
+  .auth-card-body p input:focus {
+    border-color: var(--brand-accent);
+  }
+
+  .auth-card-footer {
+    padding: 1.25rem 2rem 1.75rem;
+    text-align: center;
+  }
+
+  .btn-auth {
+    width: 100%;
+    background-color: var(--brand-accent);
+    border: none;
+    color: #000;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    border-radius: 50px;
+    padding: 0.65rem;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+  }
+
+  .btn-auth:hover { background-color: var(--brand-accent-dim); }
+
+  .auth-switch {
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .auth-switch a {
+    color: var(--brand-accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .auth-switch a:hover { text-decoration: underline; }
+
+  /* Error messages from Django */
+  .errorlist {
+    list-style: none;
+    padding: 0; margin: 0.3rem 0 0;
+    font-size: 0.8rem;
+    color: #f87171;
+  }
+</style>
+
+<div class="auth-card">
+  <div class="auth-card-header">
+    <div class="auth-logo"><i class="bi bi-twitter-x"></i></div>
+    <h2>Welcome back</h2>
+    <p>Sign in to your Tweetz account</p>
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="auth-card-body">
+      {{ form.as_p }}
+    </div>
+    <div class="auth-card-footer">
+      <button type="submit" class="btn-auth">
+        <i class="bi bi-box-arrow-in-right"></i> Log in
+      </button>
+      <p class="auth-switch">
+        Don't have an account? <a href="{% url 'register' %}">Sign up</a>
+      </p>
+    </div>
+  </form>
+</div>
+{% endblock %}
